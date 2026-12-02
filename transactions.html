@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Add, search, sort and delete your income and expenses." />
+        <title>B &amp; C Capital | Transactions</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+        <header class="site-header">
+            <p class="logo">B &amp; C Capital</p>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="transactions.html" class="active" aria-current="page">Transactions</a>
+                <a href="budgets.html">Budgets &amp; Reports</a>
+            </nav>
+        </header>
+
+        <main id="main">
+            <h1>Transactions</h1>
+
+            <div class="grid-sidebar">
+                <section class="panel" aria-labelledby="formHeading">
+                    <h2 id="formHeading">Add a transaction</h2>
+                    <form id="transactionForm" novalidate>
+                        <fieldset class="field">
+                            <legend>Type</legend>
+                            <label><input type="radio" name="type" value="expense" checked /> Expense</label>
+                            <label><input type="radio" name="type" value="income" /> Income</label>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="description">Description</label>
+                            <input
+                                type="text"
+                                id="description"
+                                name="description"
+                                list="suggestions"
+                                placeholder="e.g. Groceries"
+                                autocomplete="off" />
+                            <datalist id="suggestions">
+                                <option value="Groceries"></option>
+                                <option value="Rent"></option>
+                                <option value="Bus ticket"></option>
+                                <option value="Salary"></option>
+                                <option value="Phone bill"></option>
+                            </datalist>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="amount">Amount (€)</label>
+                                <input
+                                    type="number"
+                                    id="amount"
+                                    name="amount"
+                                    step="0.01"
+                                    min="0"
+                                    inputmode="decimal" />
+                            </div>
+                            <div class="field">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" name="date" />
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="">Choose…</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="notes">Notes (optional)</label>
+                            <textarea id="notes" name="notes" rows="3"></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label class="inline"
+                                ><input type="checkbox" id="recurring" name="recurring" /> Recurring monthly</label
+                            >
+                        </div>
+
+                        <button type="submit">Add transaction</button>
+                        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <!-- List: rows are created by renderTable() in transactions.js -->
+                <section class="panel" aria-labelledby="listHeading">
+                    <h2 id="listHeading">All transactions</h2>
+
+                    <div class="toolbar">
+                        <div class="field">
+                            <label for="searchBox">Search</label>
+                            <input type="search" id="searchBox" placeholder="Description, category or notes" />
+                        </div>
+                        <div class="field">
+                            <label for="typeFilter">Show</label>
+                            <select id="typeFilter">
+                                <option value="all">All</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expenses</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="sortSelect">Sort by</label>
+                            <select id="sortSelect">
+                                <option value="date">Newest first</option>
+                                <option value="amount">Largest amount</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p id="resultSummary" class="muted" aria-live="polite"></p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col" class="num">Amount</th>
+                                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionBody"></tbody>
+                        </table>
+                    </div>
+                    <p id="emptyMessage" class="empty" hidden>No transactions found.</p>
+                    <button type="button" id="sampleBtn" class="secondary">Load sample data</button>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>B &amp; C Capital &copy; 2026</p>
+        </footer>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/transactions.js"></script>
+    </body>
+</html>
