@@ -112,6 +112,10 @@ function formatMoney(amount, currency) {
     }).format(amount);
 }
 
+function getPreferences() {
+    return loadData("fintrack-preferences", { displayName: "", currency: "EUR", theme: "dark" });
+}
+
 function todayISO() {
     const d = new Date();
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset());

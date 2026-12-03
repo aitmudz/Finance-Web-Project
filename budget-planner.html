@@ -1,77 +1,133 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Budget Planner | B & C Capital</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Plan and monitor monthly spending budgets with B&C Capital." />
+        <title>Budget Planner | B&amp;C Capital</title>
         <link rel="stylesheet" href="css/style.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     </head>
     <body>
-        <aside class="sidebar">
-            <div class="sidebar-logo"><h2>B & C Capital</h2></div>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" href="index.html"
+                    ><span class="brand-mark"><i class="fa-solid fa-chart-line"></i></span
+                    ><span>B&amp;C <span>CAPITAL</span></span></a
+                >
+                <div class="nav-label">Workspace</div>
                 <nav class="sidebar-nav" aria-label="Main navigation">
-                    <a class="nav-link" href="index.html">
-                        <i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-                    <a class="nav-link active" href="transactions.html" aria-current="page">
-                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a>
-                    <a class="nav-link" href="budget-planner.html">
-                        <i class="fa-solid fa-wallet"></i><span>Budgets</span></a>
-                    <a class="nav-link" href="financeReport.html">
-                        <i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
-                    <a class="nav-link" href="converter.html">
-                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Converter</span></a>
+                    <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+                    <a class="nav-link" href="transactions.html"
+                        ><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a
+                    >
+                    <a class="nav-link active" href="budget-planner.html" aria-current="page"
+                        ><i class="fa-solid fa-wallet"></i><span>Budgets</span></a
+                    >
+                    <a class="nav-link" href="financeReport.html"
+                        ><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a
+                    >
+                    <a class="nav-link" href="converter.html"
+                        ><i class="fa-solid fa-arrows-rotate"></i><span>Converter</span></a
+                    >
                     <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
                 </nav>
-        </aside>
-
-        <div class="main-content">
-            <main>
-                <header class="dashboard-header">
-                    <h1>Budget Planner</h1>
-                    <p>Plan your spending and stay in control of your finances.</p>
-                </header>
-
-                <section class="dashboard-cards">
-                    <div class="dashboard-card">
-                        <h3>Monthly Budget</h3>
-                        <h2 id="totalBudget">€0.00</h2>
+                <div class="sidebar-bottom">
+                    <i class="fa-solid fa-shield-halved"></i> Your money. Your overview.<br />Personal finance workspace
+                </div>
+            </aside>
+            <div class="main-content">
+                <main id="main">
+                    <header class="topbar">
+                        <div>
+                            <p class="eyebrow">Plan ahead</p>
+                            <h1 class="page-title">Budget planner</h1>
+                            <p class="page-subtitle">Set category limits and keep track of your monthly spending.</p>
+                        </div>
+                    </header>
+                    <section class="grid summary-grid" aria-label="Budget summary">
+                        <article class="card stat-card accent-card">
+                            <div class="stat-top">
+                                <span>Total monthly budget</span
+                                ><span class="stat-icon"><i class="fa-solid fa-wallet"></i></span>
+                            </div>
+                            <p class="stat-value" id="totalBudget">€0.00</p>
+                            <span class="stat-note">Across your saved categories</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Total spent</span
+                                ><span class="stat-icon"><i class="fa-solid fa-receipt"></i></span>
+                            </div>
+                            <p class="stat-value" id="totalSpent">€0.00</p>
+                            <span class="stat-note">Expenses recorded this month</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Remaining budget</span
+                                ><span class="stat-icon"><i class="fa-solid fa-piggy-bank"></i></span>
+                            </div>
+                            <p class="stat-value" id="remainingBudget">€0.00</p>
+                            <span class="stat-note">Budget minus recorded spending</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Categories tracked</span
+                                ><span class="stat-icon"><i class="fa-solid fa-list-check"></i></span>
+                            </div>
+                            <p class="stat-value" id="budgetCount">0</p>
+                            <span class="stat-note" id="budgetMonth">This month</span>
+                        </article>
+                    </section>
+                    <div class="grid two-col" style="margin-top: 20px">
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>Create or update a budget</h2>
+                                    <p>Choose an expense category and set its monthly limit.</p>
+                                </div>
+                            </div>
+                            <form id="budgetForm">
+                                <div class="field">
+                                    <label for="budgetCategory">Category</label
+                                    ><select id="budgetCategory" required>
+                                        <option value="">Choose a category</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="budgetAmount">Monthly limit (€)</label
+                                    ><input
+                                        type="number"
+                                        id="budgetAmount"
+                                        min="0.01"
+                                        max="1000000"
+                                        step="0.01"
+                                        placeholder="e.g. 350.00"
+                                        required />
+                                </div>
+                                <button type="submit" class="btn"><i class="fa-solid fa-plus"></i> Save budget</button>
+                                <p id="budgetMessage" class="form-message" role="status" aria-live="polite"></p>
+                            </form>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>Your monthly budgets</h2>
+                                    <p>Progress is calculated from your recorded expenses.</p>
+                                </div>
+                            </div>
+                            <div id="budgetList">
+                                <p class="empty">No budgets created yet. Add a category limit to get started.</p>
+                            </div>
+                        </section>
                     </div>
-                    <div class="dashboard-card">
-                        <h3>Total Spent</h3>
-                        <h2 id="totalSpent">€0.00</h2>
-                    </div>
-                    <div class="dashboard-card">
-                        <h3>Remaining Budget</h3>
-                        <h2 id="remainingBudget">€0.00</h2>
-                    </div>
-                </section>
-
-                <section class="recent-activity">
-                    <h2>Create a Budget</h2>
-                    <form id="budgetForm" class="transaction-form">
-                        <input type="text" id="budgetCategory" placeholder="Budget category" required />
-                        <input
-                            type="number"
-                            id="budgetAmount"
-                            placeholder="Monthly limit (€)"
-                            min="0.01"
-                            step="0.01"
-                            required />
-                        <button type="submit">Create Budget</button>
-                    </form>
-                </section>
-
-                <section class="recent-activity">
-                    <h2>Your Monthly Budgets</h2>
-                    <div id="budgetList">
-                        <p>No budgets created yet.</p>
-                    </div>
-                </section>
-            </main>
-            <footer><p>&copy; 2026 B & C Capital</p></footer>
+                </main>
+                <footer>B&amp;C Capital · Personal finance, made clearer · 2026</footer>
+            </div>
         </div>
-
+        <script src="js/data.js"></script>
         <script src="js/budget.js"></script>
+        <script src="js/theme.js"></script>
     </body>
 </html>

@@ -1,142 +1,116 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings | B & C Capital</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
-<body>
-
-<aside class="sidebar">
-    <div class="sidebar-logo"><h2>B & C Capital</h2></div>
-    <nav class="sidebar-nav">
-        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-        <a href="transactions.html" class="nav-link"><i class="fa-solid fa-money-bill-transfer"></i><span>Transactions</span></a>
-        <a href="budget-planner.html" class="nav-link"><i class="fa-solid fa-wallet"></i><span>Budget Planner</span></a>
-        <a href="finance-reports.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i><span>Finance Reports</span></a>
-        <a href="settings.html" class="nav-link active"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
-    </nav>
-</aside>
-
-<div class="main-content">
-    <main>
-        <header class="dashboard-header">
-            <h1>Settings</h1>
-            <p>Manage your website preferences and account settings.</p>
-        </header>
-
-        <section class="recent-activity">
-            <h2>General Preferences</h2>
-
-            <form id="settingsForm" class="settings-form">
-                <label for="displayName">Display Name</label>
-                <input type="text" id="displayName" placeholder="Enter your name">
-
-                <label for="preferredCurrency">Preferred Currency</label>
-                <select id="preferredCurrency">
-                    <option value="EUR">Euro (€)</option>
-                    <option value="GBP">British Pound (£)</option>
-                    <option value="USD">US Dollar ($)</option>
-                </select>
-
-                <label for="themePreference">Appearance</label>
-                <select id="themePreference">
-                    <option value="light">Light Mode</option>
-                    <option value="dark">Dark Mode</option>
-                </select>
-
-                <button type="submit">Save Settings</button>
-            </form>
-
-            <p id="settingsMessage"></p>
-        </section>
-
-        <section class="recent-activity">
-            <h2>About B & C Capital</h2>
-            <p>B & C Capital helps users monitor their income, expenses, budgets and overall financial activity.</p>
-        </section>
-    </main>
-
-    <footer><p>&copy; 2026 B & C Capital</p></footer>
-</div>
-
-<script src="js/settings.js"></script>
-</body>
-=======
 <!doctype html>
 <html lang="en">
     <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Settings | B & C Capital</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Manage B&C Capital profile and display preferences." />
+        <title>Settings | B&amp;C Capital</title>
         <link rel="stylesheet" href="css/style.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     </head>
     <body>
-        <aside class="sidebar">
-            <div class="sidebar-logo"><h2>B & C Capital</h2></div>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" href="index.html"
+                    ><span class="brand-mark"><i class="fa-solid fa-chart-line"></i></span
+                    ><span>B&amp;C <span>CAPITAL</span></span></a
+                >
+                <div class="nav-label">Workspace</div>
                 <nav class="sidebar-nav" aria-label="Main navigation">
-                    <a class="nav-link" href="index.html">
-                        <i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-                    <a class="nav-link active" href="transactions.html" aria-current="page">
-                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a>
-                    <a class="nav-link" href="budget-planner.html">
-                        <i class="fa-solid fa-wallet"></i><span>Budgets</span></a>
-                    <a class="nav-link" href="financeReport.html">
-                        <i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
-                    <a class="nav-link" href="converter.html">
-                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Converter</span></a>
-                    <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                    <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+                    <a class="nav-link" href="transactions.html"
+                        ><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a
+                    >
+                    <a class="nav-link" href="budget-planner.html"
+                        ><i class="fa-solid fa-wallet"></i><span>Budgets</span></a
+                    >
+                    <a class="nav-link" href="financeReport.html"
+                        ><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a
+                    >
+                    <a class="nav-link" href="converter.html"
+                        ><i class="fa-solid fa-arrows-rotate"></i><span>Converter</span></a
+                    >
+                    <a class="nav-link active" href="settings.html" aria-current="page"
+                        ><i class="fa-solid fa-gear"></i><span>Settings</span></a
+                    >
                 </nav>
-        </aside>
-
-        <div class="main-content">
-            <main>
-                <header class="dashboard-header">
-                    <h1>Settings</h1>
-                    <p>Manage your website preferences and account settings.</p>
-                </header>
-
-                <section class="recent-activity">
-                    <h2>General Preferences</h2>
-
-                    <form id="settingsForm" class="settings-form">
-                        <label for="displayName">Display Name</label>
-                        <input type="text" id="displayName" placeholder="Enter your name" />
-
-                        <label for="preferredCurrency">Preferred Currency</label>
-                        <select id="preferredCurrency">
-                            <option value="EUR">Euro (€)</option>
-                            <option value="GBP">British Pound (£)</option>
-                            <option value="USD">US Dollar ($)</option>
-                        </select>
-
-                        <label for="themePreference">Appearance</label>
-                        <select id="themePreference">
-                            <option value="light">Light Mode</option>
-                            <option value="dark">Dark Mode</option>
-                        </select>
-
-                        <button type="submit">Save Settings</button>
-                    </form>
-
-                    <p id="settingsMessage"></p>
-                </section>
-
-                <section class="recent-activity">
-                    <h2>About B & C Capital</h2>
-                    <p>
-                        B & C Capital helps users monitor their income, expenses, budgets and overall financial
-                        activity.
-                    </p>
-                </section>
-            </main>
-
-            <footer><p>&copy; 2026 B & C Capital</p></footer>
+                <div class="sidebar-bottom">
+                    <i class="fa-solid fa-shield-halved"></i> Your money. Your overview.<br />Personal finance workspace
+                </div>
+            </aside>
+            <div class="main-content">
+                <main id="main">
+                    <header class="topbar">
+                        <div>
+                            <p class="eyebrow">Personalise your workspace</p>
+                            <h1 class="page-title">Settings</h1>
+                            <p class="page-subtitle">Manage your profile and display preferences.</p>
+                        </div>
+                    </header>
+                    <div class="settings-grid">
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>General preferences</h2>
+                                    <p>Your choices are saved in this browser.</p>
+                                </div>
+                            </div>
+                            <form id="settingsForm">
+                                <div class="setting-row field">
+                                    <label for="displayName">Display name</label
+                                    ><input
+                                        type="text"
+                                        id="displayName"
+                                        name="displayName"
+                                        maxlength="40"
+                                        placeholder="Enter your name" />
+                                </div>
+                                <div class="setting-row field">
+                                    <label for="preferredCurrency">Preferred currency</label
+                                    ><select id="preferredCurrency" name="preferredCurrency">
+                                        <option value="EUR">Euro (€)</option>
+                                        <option value="GBP">British Pound (£)</option>
+                                        <option value="USD">US Dollar ($)</option>
+                                    </select>
+                                    <p>
+                                        Transaction records are currently stored in euros. Use the Currency Converter to
+                                        view exchange rates.
+                                    </p>
+                                </div>
+                                <div class="setting-row field">
+                                    <label for="themePreference">Appearance</label
+                                    ><select id="themePreference" name="themePreference">
+                                        <option value="dark">Dark mode</option>
+                                        <option value="light">Light mode</option>
+                                    </select>
+                                    <p>Choose the colour appearance for this browser.</p>
+                                </div>
+                                <button type="submit" class="btn">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save settings
+                                </button>
+                                <p id="settingsMessage" class="form-message" role="status" aria-live="polite"></p>
+                            </form>
+                        </section>
+                        <section class="panel" style="margin-top: 20px">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>About B&amp;C Capital</h2>
+                                    <p>Your personal finance workspace.</p>
+                                </div>
+                            </div>
+                            <p class="muted">
+                                B&amp;C Capital helps users monitor income, expenses, budgets and overall financial
+                                activity.
+                            </p>
+                        </section>
+                    </div>
+                </main>
+                <footer>B&amp;C Capital · Personal finance, made clearer · 2026</footer>
+            </div>
         </div>
-
+        <script src="js/data.js"></script>
         <script src="js/settings.js"></script>
+        <script src="js/theme.js"></script>
     </body>
 </html>
