@@ -1,108 +1,131 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Finance Dashboard</title>
-
-
-    <link rel="stylesheet" href="css/style.css">
-
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
-
-<body>
-
-
-    <aside class="sidebar">
-
-        <div class="sidebar-logo">
-            <h2><i class="fa-solid fa-wallet"></i> Finance</h2>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="description" content="B&C Capital personal finance dashboard." />
+        <title>Dashboard | B&amp;C Capital</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" href="index.html"
+                    ><span class="brand-mark"><i class="fa-solid fa-chart-line"></i></span
+                    ><span>B&amp;C <span>CAPITAL</span></span></a
+                >
+                <div class="nav-label">Workspace</div>
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a
+                    ><a class="nav-link active" href="transactions.html" aria-current="page"
+                        ><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a
+                    ><a class="nav-link" href="budget-planner.html"
+                        ><i class="fa-solid fa-wallet"></i><span>Budgets</span></a
+                    ><a class="nav-link" href="financeReport.html"
+                        ><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a
+                    ><a class="nav-link" href="converter.html"
+                        ><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Converter</span></a
+                    ><a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <i class="fa-solid fa-shield-halved"></i> Your money. Your overview.<br />Personal finance workspace
+                </div>
+            </aside>
+            <div class="main-content">
+                <main id="main">
+                    <header class="topbar">
+                        <div>
+                            <p class="eyebrow">Your money at a glance</p>
+                            <h1 class="page-title">Good morning<span class="positive">.</span></h1>
+                            <p class="page-subtitle">Here’s your financial snapshot.</p>
+                        </div>
+                        <div class="profile-chip">
+                            <span class="avatar">BC</span><span id="welcomeName">My account</span>
+                        </div>
+                    </header>
+                    <section class="grid summary-grid" aria-label="Financial summary">
+                        <article class="card stat-card accent-card">
+                            <div class="stat-top">
+                                <span>Total balance</span
+                                ><span class="stat-icon"><i class="fa-solid fa-wallet"></i></span>
+                            </div>
+                            <p class="stat-value" id="totalBalance">€0.00</p>
+                            <span class="stat-note">Income minus expenses</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Total income</span
+                                ><span class="stat-icon"><i class="fa-solid fa-arrow-down"></i></span>
+                            </div>
+                            <p class="stat-value positive" id="totalIncome">€0.00</p>
+                            <span class="stat-note">Recorded money in</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Total expenses</span
+                                ><span class="stat-icon"><i class="fa-solid fa-arrow-up"></i></span>
+                            </div>
+                            <p class="stat-value" id="totalExpenses">€0.00</p>
+                            <span class="stat-note">Recorded money out</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Savings rate</span
+                                ><span class="stat-icon"><i class="fa-solid fa-piggy-bank"></i></span>
+                            </div>
+                            <p class="stat-value" id="savingsRate">0%</p>
+                            <span class="stat-note">Of recorded income retained</span>
+                        </article>
+                    </section>
+                    <div class="grid dashboard-grid">
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>Cash flow overview</h2>
+                                    <p>Income and expenses from your saved transactions</p>
+                                </div>
+                                <a class="text-link" href="transactions.html"
+                                    >View activity <i class="fa-solid fa-arrow-up-right-from-square"></i
+                                ></a>
+                            </div>
+                            <div class="chart-wrap">
+                                <canvas id="cashFlowChart" aria-label="Income and expenses chart" role="img"></canvas>
+                                <p id="chartFallback" class="muted" hidden>Add transactions to see your cash flow.</p>
+                            </div>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>Recent activity</h2>
+                                    <p>Your latest recorded transactions</p>
+                                </div>
+                            </div>
+                            <ul id="recentList" class="activity-list">
+                                <li class="muted">No transactions yet.</li>
+                            </ul>
+                        </section>
+                    </div>
+                    <div class="grid dashboard-grid">
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>Top spending categories</h2>
+                                    <p>Where your expenses are going</p>
+                                </div>
+                                <a class="text-link" href="finance-reports.html">Full report</a>
+                            </div>
+                            <ul id="topCategories" class="clean-list"></ul>
+                        </section>
+                    </div>
+                </main>
+                <footer>B&amp;C Capital · Personal finance, made clearer · 2026</footer>
+            </div>
         </div>
-
-        <nav class="sidebar-nav">
-
-            <a href="index.html" class="nav-link active">
-                <i class="fa-solid fa-house"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="transactions.html" class="nav-link">
-                <i class="fa-solid fa-money-bill-transfer"></i>
-                <span>Transactions</span>
-            </a>
-
-            <a href="budget-planner.html" class="nav-link">
-                <i class="fa-solid fa-wallet"></i>
-                <span>budget planner</span>
-            </a>
-
-            <a href="reports.html" class="nav-link">
-                <i class="fa-solid fa-chart-pie"></i>
-                <span>Reports</span>
-            </a>
-
-            <a href="settings.html" class="nav-link">
-                <i class="fa-solid fa-gear"></i>
-                <span>Settings</span>
-            </a>
-
-        </nav>
-
-    </aside>
-
-
-
-    <div class="main-content">
-
-
-        <main>
-
-            <header class="dashboard-header">
-                <h1>Dashboard</h1>
-                <p>Welcome back! Here's your financial overview.</p>
-            </header>
-
-
-            <section class="dashboard-cards">
-
-                <div class="dashboard-card">
-                    <h3>Total Balance</h3>
-                    <h2>€0.00</h2>
-                </div>
-
-                <div class="dashboard-card">
-                    <h3>Income</h3>
-                    <h2>€0.00</h2>
-                </div>
-
-                <div class="dashboard-card">
-                    <h3>Expenses</h3>
-                    <h2>€0.00</h2>
-                </div>
-
-            </section>
-
-
-            <section class="recent-activity">
-                <h2>Recent Activity</h2>
-                <p>No recent transactions yet.</p>
-            </section>
-
-        </main>
-
-        <footer>
-            <p>&copy; 2026 Finance Website. All rights reserved.</p>
-        </footer>
-
-    </div>
-
-
-    <script src="js/dashboard.js"></script>
-
-</body>
+        <script src="js/data.js"></script>
+        <script src="js/dashboard.js"></script>
+    </body>
 </html>
