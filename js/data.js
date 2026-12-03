@@ -1,18 +1,7 @@
-/* =========================================================
-   data.js – shared data layer, loaded on every page.
-   Transactions are an array of objects; budgets are an
-   object keyed by category. Both are kept in localStorage
-   so every page sees the same data.
-   ========================================================= */
-
 const TX_KEY = "fintrack-transactions";
 const BUDGET_KEY = "fintrack-budgets";
 const CATEGORIES = ["Food", "Rent", "Transport", "Entertainment", "Health", "Shopping", "Salary", "Other"];
 
-/**
- * Read a saved value from localStorage.
- * Returns the fallback if nothing is saved or the data is corrupt.
- */
 function loadData(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -22,7 +11,6 @@ function loadData(key, fallback) {
     }
 }
 
-/** Save any value to localStorage as JSON. */
 function saveData(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
 }

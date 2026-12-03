@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="description" content="B&C Capital personal finance dashboard." />
+        <title>Finance Reports | B&amp;C Capital</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" href="index.html"
+                    ><span class="brand-mark"><i class="fa-solid fa-chart-line"></i></span
+                    ><span>B&amp;C <span>CAPITAL</span></span></a
+                >
+                <div class="nav-label">Workspace</div>
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a
+                    ><a class="nav-link active" href="transactions.html" aria-current="page"
+                        ><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a
+                    ><a class="nav-link" href="budget-planner.html"
+                        ><i class="fa-solid fa-wallet"></i><span>Budgets</span></a
+                    ><a class="nav-link" href="financeReport.html"
+                        ><i class="fa-solid fa-chart-pie"></i><span>Reports</span></a
+                    ><a class="nav-link" href="converter.html"
+                        ><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Converter</span></a
+                    ><a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <i class="fa-solid fa-shield-halved"></i> Your money. Your overview.<br />Personal finance workspace
+                </div>
+            </aside>
+            <div class="main-content">
+                <main id="main">
+                    <header class="topbar">
+                        <div>
+                            <p class="eyebrow">Understand your habits</p>
+                            <h1 class="page-title">Finance reports</h1>
+                            <p class="page-subtitle">A clear breakdown of your recorded income and spending.</p>
+                        </div>
+                    </header>
+                    <section class="grid summary-grid">
+                        <article class="card stat-card accent-card">
+                            <div class="stat-top">
+                                <span>Net position</span
+                                ><span class="stat-icon"><i class="fa-solid fa-scale-balanced"></i></span>
+                            </div>
+                            <p class="stat-value" id="reportBalance">€0.00</p>
+                            <span class="stat-note">Income less expenses</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Income</span><span class="stat-icon"><i class="fa-solid fa-arrow-down"></i></span>
+                            </div>
+                            <p class="stat-value positive" id="reportIncome">€0.00</p>
+                            <span class="stat-note">All recorded income</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Expenses</span><span class="stat-icon"><i class="fa-solid fa-arrow-up"></i></span>
+                            </div>
+                            <p class="stat-value" id="reportExpenses">€0.00</p>
+                            <span class="stat-note">All recorded expenses</span>
+                        </article>
+                        <article class="card stat-card">
+                            <div class="stat-top">
+                                <span>Savings rate</span
+                                ><span class="stat-icon"><i class="fa-solid fa-chart-line"></i></span>
+                            </div>
+                            <p class="stat-value" id="reportSavings">0%</p>
+                            <span class="stat-note">Of recorded income</span>
+                        </article>
+                    </section>
+                    <div class="grid dashboard-grid" style="margin-top: 20px">
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>Spending by category</h2>
+                                    <p>Categories ranked by total expense value.</p>
+                                </div>
+                            </div>
+                            <div id="reportCategories"><p class="empty">No expense data available yet.</p></div>
+                        </section>
+                        <section class="panel">
+                            <div class="panel-head">
+                                <div>
+                                    <h2>Income vs expenses</h2>
+                                    <p>Overall financial position.</p>
+                                </div>
+                            </div>
+                            <div id="reportComparison"></div>
+                            <button id="exportCsv" class="btn secondary" type="button">
+                                <i class="fa-solid fa-file-csv"></i> Export transactions CSV
+                            </button>
+                            <p id="exportMessage" class="form-message" role="status"></p>
+                        </section>
+                    </div>
+                </main>
+                <footer>B&amp;C Capital · Personal finance, made clearer · 2026</footer>
+            </div>
+        </div>
+        <script src="js/data.js"></script>
+        <script src="js/reports.js"></script>
+    </body>
+</html>

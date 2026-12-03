@@ -48,7 +48,7 @@ function createRow(t) {
   const actionCell = document.createElement("td");
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "danger";
+  btn.className = "btn danger";
   btn.textContent = "Delete";
   btn.dataset.id = t.id;
   btn.setAttribute("aria-label", "Delete " + t.description);
