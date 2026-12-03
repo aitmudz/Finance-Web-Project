@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="description" content="B&C Capital personal finance dashboard." />
+        <title>Transactions | B&amp;C Capital</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" href="index.html"
+                    ><span class="brand-mark"><i class="fa-solid fa-chart-line"></i></span
+                    ><span>B&amp;C <span>CAPITAL</span></span></a>
+                <div class="nav-label">Workspace</div>
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <a class="nav-link" href="index.html"> <i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+                    <a class="nav-link active" href="transactions.html" aria-current="page">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a >
+                    <a class="nav-link" href="budget-planner.html">
+                        <i class="fa-solid fa-wallet"></i><span>Budgets</span></a>
+                    <a class="nav-link" href="financeReport.html">
+                        <i class="fa-solid fa-chart-pie"></i><span>Reports</span></a>
+                    <a class="nav-link" href="converter.html">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Converter</span></a>
+                    <a class="nav-link" href="settings.html">
+                        <i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <i class="fa-solid fa-shield-halved"></i> Your money. Your overview.<br />Personal finance workspace
+                </div>
+            </aside>
+            <div class="main-content">
+                <main id="main">
+                    <header class="topbar">
+                        <div>
+                            <p class="eyebrow">Money in, money out</p>
+                            <h1 class="page-title">Transactions</h1>
+                            <p class="page-subtitle">Add, search and manage your financial activity.</p>
+                        </div>
+                        <a class="btn" href="#addTransaction"><i class="fa-solid fa-plus"></i> Add transaction</a>
+                    </header>
+                    <div class="grid two-col">
+                        <section class="panel" id="addTransaction" aria-labelledby="formHeading">
+                            <div class="panel-head">
+                                <div>
+                                    <h2 id="formHeading">New transaction</h2>
+                                    <p>Record an income or expense.</p>
+                                </div>
+                                <span class="stat-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                            </div>
+                            <form id="transactionForm" novalidate>
+                                <fieldset class="field">
+                                    <legend>Transaction type</legend>
+                                    <label class="inline-option"
+                                        ><input type="radio" name="type" value="expense" checked /> Expense</label
+                                    ><label class="inline-option"
+                                        ><input type="radio" name="type" value="income" /> Income</label
+                                    >
+                                </fieldset>
+                                <div class="field">
+                                    <label for="description">Description</label
+                                    ><input
+                                        type="text"
+                                        id="description"
+                                        name="description"
+                                        list="suggestions"
+                                        placeholder="e.g. Weekly groceries"
+                                        autocomplete="off" /><datalist id="suggestions">
+                                        <option value="Groceries"></option>
+                                        <option value="Rent"></option>
+                                        <option value="Salary"></option>
+                                        <option value="Transport"></option>
+                                        <option value="Phone bill"></option>
+                                    </datalist>
+                                </div>
+                                <div class="field-row">
+                                    <div class="field">
+                                        <label for="amount">Amount (€)</label
+                                        ><input
+                                            type="number"
+                                            id="amount"
+                                            name="amount"
+                                            step=".01"
+                                            min=".01"
+                                            inputmode="decimal" />
+                                    </div>
+                                    <div class="field">
+                                        <label for="date">Date</label><input type="date" id="date" name="date" />
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="category">Category</label
+                                    ><select id="category" name="category">
+                                        <option value="">Choose a category</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="notes">Notes (optional)</label
+                                    ><textarea id="notes" name="notes" rows="3" placeholder="Add a note…"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label class="inline-option"
+                                        ><input type="checkbox" id="recurring" name="recurring" /> Recurring
+                                        monthly</label
+                                    >
+                                </div>
+                                <button class="btn" type="submit">
+                                    <i class="fa-solid fa-plus"></i> Save transaction
+                                </button>
+                                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+                            </form>
+                        </section>
+                        <section class="panel" aria-labelledby="listHeading">
+                            <div class="panel-head">
+                                <div>
+                                    <h2 id="listHeading">All transactions</h2>
+                                    <p id="resultSummary" class="muted">Your saved activity will appear here.</p>
+                                </div>
+                            </div>
+                            <div class="toolbar">
+                                <div class="field" style="flex: 2">
+                                    <label for="searchBox">Search activity</label
+                                    ><input type="search" id="searchBox" placeholder="Search description or category" />
+                                </div>
+                                <div class="field">
+                                    <label for="typeFilter">Type</label
+                                    ><select id="typeFilter">
+                                        <option value="all">All activity</option>
+                                        <option value="income">Income</option>
+                                        <option value="expense">Expenses</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="sortSelect">Sort</label
+                                    ><select id="sortSelect">
+                                        <option value="date">Newest first</option>
+                                        <option value="amount">Largest amount</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Description</th>
+                                            <th>Category</th>
+                                            <th class="num">Amount</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactionBody"></tbody>
+                                </table>
+                            </div>
+                            <p id="emptyMessage" class="empty" hidden>
+                                No transactions found. Add one or load sample data.
+                            </p>
+                            <button type="button" id="sampleBtn" class="btn secondary">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Load sample data
+                            </button>
+                        </section>
+                    </div>
+                </main>
+                <footer>B&amp;C Capital · Personal finance, made clearer · 2026</footer>
+            </div>
+        </div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/transactions.js"></script>
+        <script src="js/theme.js"></script>
+    </body>
+</html>

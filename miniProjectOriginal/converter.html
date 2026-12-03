@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="description" content="B&C Capital personal finance dashboard." />
+        <title>Currency Converter | B&amp;C Capital</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="brand" href="index.html"
+                    ><span class="brand-mark"><i class="fa-solid fa-chart-line"></i></span
+                    ><span>B&amp;C <span>CAPITAL</span></span></a
+                >
+                <div class="nav-label">Workspace</div>
+                <nav class="sidebar-nav" aria-label="Main navigation">
+                    <a class="nav-link" href="index.html"> <i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+                    <a class="nav-link" href="transactions.html">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a
+                    >
+                    <a class="nav-link" href="budget-planner.html">
+                        <i class="fa-solid fa-wallet"></i><span>Budgets</span></a
+                    >
+                    <a class="nav-link" href="financeReport.html">
+                        <i class="fa-solid fa-chart-pie"></i><span>Reports</span></a
+                    >
+                    <a class="nav-link active" href="converter.html" aria-current="page">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Converter</span></a
+                    >
+                    <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <i class="fa-solid fa-shield-halved"></i> Your money. Your overview.<br />Personal finance workspace
+                </div>
+            </aside>
+            <div class="main-content">
+                <main id="main">
+                    <header class="topbar">
+                        <div>
+                            <p class="eyebrow">Exchange with confidence</p>
+                            <h1 class="page-title">Currency converter</h1>
+                            <p class="page-subtitle">
+                                Convert between currencies using Frankfurter reference exchange rates.
+                            </p>
+                        </div>
+                        <div class="profile-chip">
+                            <span class="avatar"><i class="fa-solid fa-globe"></i></span
+                            ><span>Live reference rates</span>
+                        </div>
+                    </header>
+                    <div class="grid dashboard-grid">
+                        <section class="panel" aria-labelledby="convertHeading">
+                            <div class="panel-head">
+                                <div>
+                                    <h2 id="convertHeading">Convert money</h2>
+                                    <p>Rates are fetched directly from the Frankfurter API.</p>
+                                </div>
+                                <span class="stat-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                            </div>
+                            <form id="converterForm">
+                                <div class="field">
+                                    <label for="amountInput">Amount</label
+                                    ><input
+                                        id="amountInput"
+                                        type="number"
+                                        min="0.01"
+                                        step="any"
+                                        value="100"
+                                        required
+                                        inputmode="decimal" />
+                                </div>
+                                <div class="field-row">
+                                    <div class="field">
+                                        <label for="fromCurrency">From</label
+                                        ><select id="fromCurrency" required>
+                                            <option value="EUR">Loading currencies…</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="toCurrency">To</label
+                                        ><select id="toCurrency" required>
+                                            <option value="USD">Loading currencies…</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: center; margin: -2px 0 16px">
+                                    <button
+                                        type="button"
+                                        class="btn secondary"
+                                        id="swapCurrencies"
+                                        aria-label="Swap currencies">
+                                        <i class="fa-solid fa-arrow-right-arrow-left"></i> Swap currencies
+                                    </button>
+                                </div>
+                                <button class="btn" type="submit" id="convertButton">
+                                    <i class="fa-solid fa-calculator"></i> Convert
+                                </button>
+                                <p id="converterStatus" class="form-message" role="status" aria-live="polite">
+                                    Loading supported currencies…
+                                </p>
+                            </form>
+                        </section>
+                        <section class="panel" aria-labelledby="resultHeading">
+                            <div class="panel-head">
+                                <div>
+                                    <h2 id="resultHeading">Your conversion</h2>
+                                    <p>Indicative reference rate, not a bank or card-provider quote.</p>
+                                </div>
+                                <span class="stat-icon"><i class="fa-solid fa-chart-line"></i></span>
+                            </div>
+                            <p class="muted" id="conversionCaption">Enter an amount and choose currencies.</p>
+                            <p class="stat-value positive" id="conversionResult" aria-live="polite">—</p>
+                            <div class="notice" id="rateDetails">
+                                Exchange rate information will appear here after conversion.
+                            </div>
+                            <p class="muted" id="rateDate" style="font-size: 12px; margin-top: 14px"></p>
+                        </section>
+                    </div>
+                    <section class="panel" style="margin-top: 20px">
+                        <div class="panel-head">
+                            <div>
+                                <h2>About these rates</h2>
+                                <p>Important information about the data source.</p>
+                            </div>
+                        </div>
+                        <ul class="clean-list">
+                            <li class="activity-list">
+                                <div>
+                                    <strong>Frankfurter API</strong>
+                                    <div class="activity-meta">Free public API. No API key required.</div>
+                                </div>
+                                <a class="text-link" href="https://frankfurter.dev/" target="_blank" rel="noopener"
+                                    >Official documentation <i class="fa-solid fa-arrow-up-right-from-square"></i
+                                ></a>
+                            </li>
+                            <li class="activity-list">
+                                <div>
+                                    <strong>Reference rates</strong>
+                                    <div class="activity-meta">
+                                        Rates are generally updated on working days and may not reflect real time market
+                                        prices.
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="activity-list">
+                                <div>
+                                    <strong>Not a payment quote</strong>
+                                    <div class="activity-meta">
+                                        Banks, card providers and money transfer services may apply different rates and
+                                        fees.
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                </main>
+                <footer>B&amp;C Capital · Personal finance, made clearer · 2026</footer>
+            </div>
+        </div>
+        <script src="js/converter.js"></script>
+        <script src="js/theme.js"></script>
+    </body>
+</html>
